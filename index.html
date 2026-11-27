@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AURALIS — Premium Headphones</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --black:#050608;
+    --dark:#0b0e13;
+    --card:#11151c;
+    --white:#fff;
+    --gray:#9da5b3;
+    --line:rgba(255,255,255,.1);
+    --lime:#d9ff55;
+}
+
+body{
+    font-family:
+    Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+
+    background:
+    radial-gradient(circle at 80% 10%,rgba(217,255,85,.08),transparent 30%),
+    #050608;
+
+    color:white;
+    overflow-x:hidden;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    height:76px;
+
+    background:rgba(5,6,8,.75);
+    backdrop-filter:blur(22px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav-inner{
+    width:min(1200px,92%);
+    height:100%;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.logo span{
+    color:var(--lime);
+}
+
+.links{
+    display:flex;
+    gap:35px;
+}
+
+.links a{
+    color:#aeb5c0;
+    font-size:13px;
+    transition:.3s;
+}
+
+.links a:hover{
+    color:white;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav-btn{
+    background:transparent;
+    border:1px solid var(--line);
+    color:white;
+
+    border-radius:100px;
+    padding:11px 18px;
+}
+
+.cart-btn{
+    background:var(--lime);
+    color:#080b04;
+
+    border:0;
+    border-radius:100px;
+
+    padding:11px 18px;
+
+    font-weight:800;
+}
+
+.cart-count{
+    background:#080b04;
+    color:white;
+
+    border-radius:50%;
+
+    padding:3px 7px;
+
+    margin-left:5px;
+
+    font-size:11px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:850px;
+
+    width:min(1200px,92%);
+    margin:auto;
+
+    padding-top:130px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:40px;
+
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:600px;
+    height:600px;
+
+    right:-150px;
+    top:100px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(217,255,85,.17),
+        transparent 68%
+    );
+
+    filter:blur(20px);
+
+    z-index:-1;
+}
+
+.small-title{
+    color:var(--lime);
+
+    font-size:11px;
+    font-weight:900;
+
+    letter-spacing:4px;
+
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:
+    clamp(55px,8vw,100px);
+
+    line-height:.88;
+
+    letter-spacing:-7px;
+
+    max-width:650px;
+}
+
+.hero h1 span{
+    color:var(--lime);
+}
+
+.hero-text{
+    max-width:530px;
+
+    color:var(--gray);
+
+    line-height:1.8;
+
+    margin-top:30px;
+
+    font-size:15px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+
+    margin-top:32px;
+}
+
+.primary{
+    border:0;
+
+    background:var(--lime);
+
+    color:#080b04;
+
+    padding:16px 25px;
+
+    border-radius:100px;
+
+    font-weight:900;
+
+    transition:.3s;
+}
+
+.primary:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 15px 40px rgba(217,255,85,.2);
+}
+
+.secondary{
+    border:1px solid var(--line);
+
+    color:white;
+
+    padding:15px 24px;
+
+    border-radius:100px;
+}
+
+.secondary:hover{
+    background:white;
+    color:#050608;
+}
+
+/* PRODUCT HERO */
+
+.hero-product{
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:520px;
+}
+
+.glow{
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(217,255,85,.22),
+        transparent 65%
+    );
+
+    filter:blur(10px);
+}
+
+.hero-product img{
+    width:100%;
+    max-width:570px;
+
+    position:relative;
+
+    filter:
+    drop-shadow(0 40px 40px rgba(0,0,0,.8));
+
+    transform:rotate(-5deg);
+
+    transition:.6s;
+}
+
+.hero-product:hover img{
+    transform:
+    rotate(-2deg)
+    scale(1.04);
+}
+
+.product-badge{
+    position:absolute;
+
+    right:0;
+    bottom:40px;
+
+    background:rgba(15,18,23,.8);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--line);
+
+    padding:18px 20px;
+
+    border-radius:18px;
+}
+
+.product-badge strong{
+    display:block;
+    font-size:15px;
+}
+
+.product-badge small{
+    color:var(--gray);
+    display:block;
+    margin-top:5px;
+}
+
+/* TRUST */
+
+.trust{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+
+    padding:25px 0;
+
+    background:#090c10;
+}
+
+.trust-inner{
+    width:min(1100px,92%);
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    text-align:center;
+}
+
+.trust-item{
+    color:#8f97a4;
+
+    font-size:12px;
+
+    border-right:1px solid var(--line);
+}
+
+.trust-item:last-child{
+    border:0;
+}
+
+.trust-item strong{
+    display:block;
+
+    color:white;
+
+    font-size:14px;
+
+    margin-bottom:5px;
+}
+
+/* COLLECTION */
+
+.collection{
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    padding:120px 0;
+}
+
+.section-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:end;
+
+    margin-bottom:40px;
+}
+
+.section-top h2{
+    font-size:50px;
+
+    letter-spacing:-3px;
+}
+
+.section-top p{
+    color:var(--gray);
+
+    font-size:13px;
+}
+
+/* PRODUCT GRID */
+
+.products{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+.product-card{
+    background:
+    linear-gradient(
+        145deg,
+        #131820,
+        #0b0e13
+    );
+
+    border:1px solid var(--line);
+
+    border-radius:30px;
+
+    padding:15px;
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    position:relative;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+
+    border-color:
+    rgba(217,255,85,.4);
+
+    box-shadow:
+    0 35px 90px rgba(0,0,0,.4);
+}
+
+.product-image{
+    height:330px;
+
+    border-radius:23px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+    radial-gradient(
+        circle at center,
+        #333943,
+        #11151c 65%
+    );
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+    filter:
+    brightness(.9)
+    drop-shadow(0 25px 25px rgba(0,0,0,.6));
+}
+
+.product-card:hover img{
+    transform:scale(1.06);
+}
+
+.tag{
+    position:absolute;
+
+    top:28px;
+    left:28px;
+
+    background:white;
+
+    color:#06080b;
+
+    font-size:9px;
+
+    font-weight:900;
+
+    padding:8px 12px;
+
+    border-radius:100px;
+
+    z-index:2;
+}
+
+.product-info{
+    padding:22px 6px 7px;
+}
+
+.product-info h3{
+    font-size:19px;
+}
+
+.product-info p{
+    color:var(--gray);
+
+    font-size:12px;
+
+    margin-top:8px;
+
+    line-height:1.6;
+}
+
+.product-bottom{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:20px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:900;
+}
+
+.add{
+    width:44px;
+    height:44px;
+
+    border-radius:50%;
+
+    background:#171c24;
+
+    border:1px solid var(--line);
+
+    color:white;
+
+    font-size:20px;
+
+    transition:.3s;
+}
+
+.add:hover{
+    background:var(--lime);
+
+    color:#050608;
+
+    transform:rotate(90deg);
+}
+
+/* FEATURE */
+
+.feature{
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    border:1px solid var(--line);
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    background:#0c1016;
+}
+
+.feature-content{
+    padding:70px 60px;
+}
+
+.feature-content h2{
+    font-size:57px;
+
+    line-height:.92;
+
+    letter-spacing:-4px;
+}
+
+.feature-content p{
+    color:var(--gray);
+
+    line-height:1.9;
+
+    margin:25px 0 30px;
+
+    max-width:500px;
+}
+
+.feature-image{
+    min-height:500px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(
+        circle at center,
+        #353c48,
+        #0b0f15 65%
+    );
+}
+
+.feature-image img{
+    width:90%;
+
+    filter:
+    drop-shadow(0 35px 30px rgba(0,0,0,.8));
+}
+
+/* STATS */
+
+.stats{
+    width:min(1200px,92%);
+
+    margin:80px auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    border:1px solid var(--line);
+}
+
+.stat{
+    padding:35px;
+
+    background:#090c11;
+
+    border-right:1px solid var(--line);
+}
+
+.stat:last-child{
+    border-right:0;
+}
+
+.stat strong{
+    font-size:34px;
+
+    display:block;
+}
+
+.stat span{
+    color:var(--gray);
+
+    font-size:11px;
+
+    display:block;
+
+    margin-top:7px;
+}
+
+/* CART */
+
+.cart{
+    position:fixed;
+
+    top:0;
+    right:-430px;
+
+    width:400px;
+
+    height:100vh;
+
+    background:#0b0e13;
+
+    border-left:1px solid var(--line);
+
+    z-index:2000;
+
+    padding:30px;
+
+    transition:.4s;
+
+    box-shadow:-30px 0 80px rgba(0,0,0,.5);
+}
+
+.cart.open{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding-bottom:25px;
+
+    border-bottom:1px solid var(--line);
+}
+
+.close{
+    background:none;
+
+    border:0;
+
+    color:white;
+
+    font-size:28px;
+}
+
+.cart-items{
+    margin-top:20px;
+}
+
+.empty{
+    color:var(--gray);
+
+    text-align:center;
+
+    margin-top:130px;
+}
+
+.cart-item{
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:18px 0;
+
+    border-bottom:1px solid var(--line);
+
+    font-size:13px;
+}
+
+.checkout{
+    position:absolute;
+
+    left:30px;
+    right:30px;
+    bottom:30px;
+
+    border:0;
+
+    background:var(--lime);
+
+    color:#080b04;
+
+    padding:17px;
+
+    border-radius:100px;
+
+    font-weight:900;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+
+    bottom:30px;
+    left:50%;
+
+    transform:
+    translate(-50%,100px);
+
+    opacity:0;
+
+    background:white;
+
+    color:#050608;
+
+    padding:14px 20px;
+
+    border-radius:100px;
+
+    font-weight:800;
+
+    z-index:3000;
+
+    transition:.3s;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+
+    opacity:1;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--line);
+
+    padding:50px 0;
+
+    color:#727a88;
+
+    font-size:12px;
+}
+
+.footer-inner{
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    .links{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+
+        padding-top:120px;
+
+        text-align:center;
+    }
+
+    .hero-text{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .hero-product{
+        min-height:420px;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .feature{
+        grid-template-columns:1fr;
+    }
+
+    .feature-content{
+        padding:45px 30px;
+    }
+
+    .feature-content h2{
+        font-size:45px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stat{
+        border-bottom:1px solid var(--line);
+    }
+
+    .trust-inner{
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+    }
+
+    .trust-item{
+        border:0;
+    }
+
+    .section-top{
+        display:block;
+    }
+
+    .section-top h2{
+        font-size:40px;
+        margin-bottom:15px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+
+@media(max-width:500px){
+
+    .nav-btn{
+        display:none;
+    }
+
+    .logo{
+        font-size:15px;
+    }
+
+    .hero h1{
+        font-size:55px;
+        letter-spacing:-4px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .stat{
+        border-right:0;
+    }
+
+    .cart{
+        width:100%;
+        right:-100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="nav-inner">
+
+<a href="#" class="logo">
+AUR<span>ALIS</span>
+</a>
+
+<div class="links">
+<a href="#shop">Shop</a>
+<a href="#technology">Technology</a>
+<a href="#story">Our Story</a>
+</div>
+
+<div class="nav-right">
+
+<button class="nav-btn"
+onclick="document.querySelector('#shop').scrollIntoView()">
+Explore
+</button>
+
+<button class="cart-btn"
+onclick="openCart()">
+
+Cart
+<span id="cartCount" class="cart-count">0</span>
+
+</button>
+
+</div>
+
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<div class="small-title">
+ENGINEERED FOR THE EVERYDAY
+</div>
+
+<h1>
+Silence.<br>
+<span>With style.</span>
+</h1>
+
+<p class="hero-text">
+Meet Auralis — premium wireless headphones designed
+for immersive sound, adaptive noise cancellation and
+all-day comfort.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#shop" class="primary">
+Shop headphones
+</a>
+
+<a href="#technology" class="secondary">
+Discover technology
+</a>
+
+</div>
+
+</div>
+
+
+<div class="hero-product">
+
+<div class="glow"></div>
+
+<img
+src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=90"
+alt="Premium headphones"
+>
+
+<div class="product-badge">
+
+<strong>45H Battery</strong>
+
+<small>
+Adaptive ANC · Spatial Audio
+</small>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TRUST -->
+
+<section class="trust">
+
+<div class="trust-inner">
+
+<div class="trust-item">
+<strong>Free Shipping</strong>
+Worldwide delivery
+</div>
+
+<div class="trust-item">
+<strong>2-Year Warranty</strong>
+Premium protection
+</div>
+
+<div class="trust-item">
+<strong>30-Day Returns</strong>
+Easy returns
+</div>
+
+<div class="trust-item">
+<strong>Secure Checkout</strong>
+Protected payments
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section class="collection" id="shop">
+
+<div class="section-top">
+
+<div>
+
+<div class="small-title">
+THE COLLECTION
+</div>
+
+<h2>
+Choose your sound.
+</h2>
+
+</div>
+
+<p>
+Premium audio · Built to last
+</p>
+
+</div>
+
+
+<div class="products">
+
+<!-- PRODUCT 1 -->
+
+<div class="product-card">
+
+<div class="tag">
+BESTSELLER
+</div>
+
+<div class="product-image">
+
+<img
+src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=90"
+alt="Auralis One"
+>
+
+</div>
+
+<div class="product-info">
+
+<h3>
+Auralis One
+</h3>
+
+<p>
+Adaptive ANC · 45h battery · Spatial Audio
+</p>
+
+<div class="product-bottom">
+
+<span class="price">
+$249
+</span>
+
+<button
+class="add"
+onclick="addToCart('Auralis One',249)">
++
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT 2 -->
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img
+src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1000&q=90"
+alt="Auralis Studio"
+>
+
+</div>
+
+<div class="product-info">
+
+<h3>
+Auralis Studio
+</h3>
+
+<p>
+Reference sound · Premium build · 60h battery
+</p>
+
+<div class="product-bottom">
+
+<span class="price">
+$329
+</span>
+
+<button
+class="add"
+onclick="addToCart('Auralis Studio',329)">
++
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT 3 -->
+
+<div class="product-card">
+
+<div class="tag">
+NEW
+</div>
+
+<div class="product-image">
+
+<img
+src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=90"
+alt="Auralis Air"
+>
+
+</div>
+
+<div class="product-info">
+
+<h3>
+Auralis Air
+</h3>
+
+<p>
+Ultra-light · Transparency mode · 38h battery
+</p>
+
+<div class="product-bottom">
+
+<span class="price">
+$199
+</span>
+
+<button
+class="add"
+onclick="addToCart('Auralis Air',199)">
++
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TECHNOLOGY -->
+
+<section class="feature" id="technology">
+
+<div class="feature-content">
+
+<div class="small-title">
+SIGNATURE TECHNOLOGY
+</div>
+
+<h2>
+Hear more.<br>
+Feel less.
+</h2>
+
+<p>
+Adaptive noise cancellation reads your surroundings
+in real time while precision-tuned drivers reproduce
+every detail with clarity.
+</p>
+
+<a href="#shop" class="primary">
+Find your pair
+</a>
+
+</div>
+
+
+<div class="feature-image">
+
+<img
+src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=90"
+alt="Auralis technology"
+>
+
+</div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats" id="story">
+
+<div class="stat">
+<strong>45h</strong>
+<span>Playtime</span>
+</div>
+
+<div class="stat">
+<strong>40mm</strong>
+<span>Custom Drivers</span>
+</div>
+
+<div class="stat">
+<strong>32dB</strong>
+<span>Noise Reduction</span>
+</div>
+
+<div class="stat">
+<strong>2yr</strong>
+<span>Warranty</span>
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-inner">
+
+<span>
+© 2026 AURALIS AUDIO
+</span>
+
+<span>
+Designed for people who listen closely.
+</span>
+
+</div>
+
+</footer>
+
+
+<!-- CART -->
+
+<aside id="cart" class="cart">
+
+<div class="cart-header">
+
+<h2>
+Your Cart
+</h2>
+
+<button
+class="close"
+onclick="closeCart()">
+×
+</button>
+
+</div>
+
+<div
+id="cartItems"
+class="cart-items">
+
+<div class="empty">
+Your cart is empty.
+</div>
+
+</div>
+
+<button
+class="checkout"
+onclick="checkout()">
+
+Checkout
+
+</button>
+
+</aside>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+Added to cart
+</div>
+
+
+<script>
+
+let cart=[];
+
+
+/* ADD PRODUCT */
+
+function addToCart(name,price){
+
+cart.push({
+name:name,
+price:price
+});
+
+document.getElementById("cartCount")
+.textContent=cart.length;
+
+renderCart();
+
+showToast(name+" added to cart");
+
+}
+
+
+/* RENDER CART */
+
+function renderCart(){
+
+const container=
+document.getElementById("cartItems");
+
+if(cart.length===0){
+
+container.innerHTML=
+`
+<div class="empty">
+Your cart is empty.
+</div>
+`;
+
+return;
+
+}
+
+container.innerHTML=
+cart.map(function(item){
+
+return `
+
+<div class="cart-item">
+
+<span>
+${item.name}
+</span>
+
+<strong>
+$${item.price}
+</strong>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* OPEN CART */
+
+function openCart(){
+
+document
+.getElementById("cart")
+.classList.add("open");
+
+}
+
+
+/* CLOSE CART */
+
+function closeCart(){
+
+document
+.getElementById("cart")
+.classList.remove("open");
+
+}
+
+
+/* TOAST */
+
+function showToast(message){
+
+const toast=
+document.getElementById("toast");
+
+toast.textContent=message;
+
+toast.classList.add("show");
+
+setTimeout(function(){
+
+toast.classList.remove("show");
+
+},1800);
+
+}
+
+
+/* CHECKOUT */
+
+function checkout(){
+
+if(cart.length===0){
+
+showToast("Your cart is empty");
+
+return;
+
+}
+
+alert(
+"Demo checkout activated. Connect Stripe, PayPal or your payment gateway here."
+);
+
+}
+
+</script>
+
+</body>
+</html>
